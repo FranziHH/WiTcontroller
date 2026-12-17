@@ -124,7 +124,7 @@ Keypad keypad = Keypad( makeKeymap(keys), pin_rows, pin_column, ROW_NUM, COLUMN_
    #define MENU_TEXT_SELECT_SSIDS              "0-9     # Search      E.btn OFF"
 #endif
 #ifndef MENU_TEXT_SELECT_SSIDS_FROM_FOUND
-   #define MENU_TEXT_SELECT_SSIDS_FROM_FOUND   "0-4    9 List  # Pg   E.btn OFF"
+   #define MENU_TEXT_SELECT_SSIDS_FROM_FOUND   "0-4    * List  # Pg   E.btn OFF"
 #endif
 #ifndef MENU_TEXT_ENTER_SSID_PASSWORD
    #define MENU_TEXT_ENTER_SSID_PASSWORD       "E Chrs  E.btn Slct  # Go  * Bck"
@@ -173,6 +173,11 @@ const int last_oled_screen_all_locos =        7;
 const int last_oled_screen_edit_consist =     8;
 const int last_oled_screen_direct_commands =  9;
 const int last_oled_screen_wit_servers     = 10;
+const int last_oled_screen_ssids_found_list= 11;
+const int last_oled_screen_ssids_listed    = 12;
+const int last_oled_screen_ssids_browsing  = 13;
+const int last_oled_screen_ssids_not_found = 14;
+const int last_oled_screen_ssids_connecting= 15;
 
 typedef enum ShowBattery {
     NONE = 0,
@@ -1256,6 +1261,9 @@ const char ssidPasswordBlankChar = 164;
 #ifndef USE_BATTERY_SLEEP_AT_PERCENT
    #define USE_BATTERY_SLEEP_AT_PERCENT 0
 #endif
+#ifndef BATTERY_SHOW_RANDOM_TEST_VALUE
+   #define BATTERY_SHOW_RANDOM_TEST_VALUE false
+#endif
 
 // ***************************************************
 //  ESPmDNS problem
@@ -1407,4 +1415,20 @@ const char ssidPasswordBlankChar = 164;
 
 #ifndef MAX_DCC_ADDRESS 
    #define MAX_DCC_ADDRESS  10239
+#endif
+
+// ***************************************************
+// Screen positioning
+
+#define SCREEN_128_64 0 // normal orientation
+#define SCREEN_64_128 1 // 90 degree rotation
+
+#ifndef SCREEN_SIZE
+   #define SCREEN_SIZE SCREEN_128_64
+#endif
+
+#if (SCREEN_SIZE == SCREEN_128_64)
+  #include "screen-profiles/128-64.h"
+#else
+   #include "screen-profiles/64-128.h"
 #endif

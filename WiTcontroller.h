@@ -2,7 +2,7 @@
 // DO NOT alter this file
 // 
 
-#define maxFoundWitServers 5     // must be 5 for the moment
+#define maxFoundWitServers 10
 #define maxFoundSsids 60     // must be a multiple of 5
 #define maxRoster 70     // must be a multiple of 10
 #define maxTurnoutList 60     // must be a multiple of 10
@@ -16,6 +16,7 @@ extern bool menuCommandStarted;
 extern String menuCommand;
 extern bool menuIsShowing;
 extern bool menuIsScrollingPossible;
+extern bool forceScrollThisPage;
 
 extern String oledText[];
 extern bool oledTextInvert[];
@@ -143,6 +144,10 @@ bool guestModeAllowsAdditionalButton(int);
 void setup(void);
 void loop(void);
 
+void checkMenuScrollingRefreshCounters();
+void resetMenuScrollingRefreshCounters();
+void resetMenuScrollingRefreshCounter(bool counter);
+
 void doKeyPress(char, bool);
 void doDirectCommand (char, bool);
 void doDirectAdditionalButtonCommand (int, bool);
@@ -193,7 +198,29 @@ void setAppnameForOled(void);
 void receivingServerInfoOled(int, int);
 void setMenuTextForOled(int);
 void refreshOled();
+
+void writeOledBrowsingForSsids(int count);
+void writeOledNoFoundSsids();
 void writeOledFoundSSids(String);
+void writeOledListedSsids();
+void writeOledConnectingToSsid();
+void writeOledTryingToConnectToSsid(int count);
+void writeOledConnectedToSsid();
+void writeOledBonjourSetupFailed();
+void writeOledConnectionToSsidFailed();
+
+void writeOledBrowsingForWitServices(int count);
+void writeOledBypassWitServiceBrowsing();
+void writeOledNoWitServicesFound();
+void writeOledWitServicesFound();
+void writeOledConnectingToWitService();
+void writeOledConnectionToWitServiceFailed();
+void writeOledConnectedToWitService();
+void writeOledEnterWitServer();
+void writeOledDisconnectWitServer();
+
+void writeOledAppStart();
+
 void writeOledRoster(String);
 void writeOledTurnoutList(String, TurnoutAction);
 void writeOledRouteList(String);
