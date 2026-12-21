@@ -25,7 +25,7 @@ A WiTcontroller is a simple DIY, handheld controller that talks to a WiThrottle 
 
 There are a number of excellent DIY DCC controllers available, but most require a lot of components and a lot of soldering.  I wanted to create the simplest possible controller so that it would be as easy (as possible) to make one.
 
-In its basic form, the WiTcontroller uses only four components plus a battery.  You can even put it together without soldering, though I don't recommend that for long term use.
+In its basic form, the WiTcontroller uses only four components plus a battery. (With the combined oLED and rotary encode boards you can reduce that to three components.) You can even put it together without soldering, though I don't recommend that for long term use.
 
 While the basic form is simple, the design is flexible and you can add several additional components if you wish.
 
@@ -89,7 +89,7 @@ While the basic form is simple, the design is flexible and you can add several a
 
 ### Required Components
 
-1. **WeMos Lite LOLIN32**  (ESP32 Arduino with LiPo charger) ([Example](https://www.ebay.com.au/itm/284800618644?hash=item424f709094:g:-soAAOSwHslfC9ce&frcectupt=true)) 
+1. **WeMos Lite LOLIN32**  (ESP32 Arduino with LiPo charger) ([Example](https://www.ebay.com.au/itm/284800618644?hash=item424f709094:g:-soAAOSwHslfC9ce&frcectupt=true))
 
     Note: *Any ESP32 will work but the pinouts may need to be adjusted, and a separate LiPo charger may be required*
 
@@ -145,7 +145,9 @@ While the basic form is simple, the design is flexible and you can add several a
 
 12. *Optional:* **A 1.3" or 2.4" OLED Display** (128x64) can be used instead of the 0.96" OLED Display 128x64 ([Example](https://www.aliexpress.com/item/32683094040.html?spm=a2g0o.order_list.order_list_main.110.25621802jRBB7y)) Note: You will need to make a minor change in the config file for this to work correctly.
 
-13. *Optional* The boards that combine an oLED with a rotary encoder can be used instead of the two individual components. ([Example](https://www.temu.com/au/0-96-1-3-inch-oled-display-driver-module--with-ec11-rotary--module-iic-interface-g-605791377543962.html?_oak_mp_inf=EJqm997s3okBGiA0MDQ2YmZmYzkxYWM0ZTA4OTBiZTk5ZmE1NWVlY2E3YSCJgM35mjQ%3D&top_gallery_url=https%3A%2F%2Fimg.kwcdn.com%2Fproduct%2Ffancy%2Ff06379d1-0b45-45a8-9264-10699608a2d5.jpg&spec_gallery_id=605791377543962&refer_page_sn=10009&freesia_scene=2&_oak_freesia_scene=2&_oak_rec_ext_1=NTYw&search_key=OLED%20Display%20Module%20With%20encoder&refer_page_el_sn=200049&ab_scene=1&refer_page_name=search_result&refer_page_id=10009_1793940410469_t5yf76ln96&_x_sessn_id=y3lai9j7l9)) These also have the advantage of including two buttons that can make use of the 'Optional Additional buttons' feature of WiTcontroller.
+13. *Optional* The boards that combine an oLED with a rotary encoder can be used instead of the two individual components. ([Example](https://www.temu.com/au/0-96-1-3-inch-oled-display-driver-module--with-ec11-rotary--module-iic-interface-g-605791377543962.html?_oak_mp_inf=EJqm997s3okBGiA0MDQ2YmZmYzkxYWM0ZTA4OTBiZTk5ZmE1NWVlY2E3YSCJgM35mjQ%3D&top_gallery_url=https%3A%2F%2Fimg.kwcdn.com%2Fproduct%2Ffancy%2Ff06379d1-0b45-45a8-9264-10699608a2d5.jpg&spec_gallery_id=605791377543962&refer_page_sn=10009&freesia_scene=2&_oak_freesia_scene=2&_oak_rec_ext_1=NTYw&search_key=OLED%20Display%20Module%20With%20encoder&refer_page_el_sn=200049&ab_scene=1&refer_page_name=search_result&refer_page_id=10009_1793940410469_t5yf76ln96&_x_sessn_id=y3lai9j7l9)) These also have the advantage of including two buttons that can make use of the 'Optional Additional buttons' feature of **WiTcontroller**.
+
+    Also see the [notes below](#rotated-display) if you wish to rotate the board/display 90 degrees.
 
 14. *Optional:* Though not recommended, it is possible to use a **Potentiometer** instead of the Rotary Encoder for throttle control.  The code supports it if you make the appropriate configuration changes in ``config_buttons.h``.   However this has had only limited testing. <br/> This is documented to some degree in [config_buttons_example.h](config_buttons_example.h) if you wish to try it.
 
@@ -293,15 +295,15 @@ My case was 3D Printed for me by peteGSX (See the [Thingiverse.](https://www.thi
 
 Some videos:
 
-* https://youtu.be/RKnhfBCP_SQ
-* https://www.youtube.com/shorts/1w7H2OvP8Jg
-* https://www.youtube.com/watch?v=Ga_80A6LwCI (Full assembly video by DriverD)
-* https://youtu.be/i4kLNncoFLA?si=bzF-ETGZtZM3IBoa (A variation by DriverD)
-* https://www.youtube.com/watch?v=cClRS21x_cc&t=4s  - A deconstructed view of a WiTcontroller in action
+* [https://youtu.be/RKnhfBCP_SQ](https://youtu.be/RKnhfBCP_SQ)
+* [https://www.youtube.com/shorts/1w7H2OvP8Jg](https://www.youtube.com/shorts/1w7H2OvP8Jg)
+* [https://www.youtube.com/watch?v=Ga_80A6LwCI](https://www.youtube.com/watch?v=Ga_80A6LwCI) (Full assembly video by DriverD)
+* [https://youtu.be/i4kLNncoFLA?si=bzF-ETGZtZM3IBoa](https://youtu.be/i4kLNncoFLA?si=bzF-ETGZtZM3IBoa) (A variation by DriverD)
+* [https://www.youtube.com/watch?v=cClRS21x_cc&t=4s](https://www.youtube.com/watch?v=cClRS21x_cc&t=4s)  - A deconstructed view of a WiTcontroller in action
 
 ---
 
-And for a very different take on what is possible by extending the design, have a look at: https://1fatgmc.com/RailRoad/DCC/HandCab-Index.html and at: https://1fatgmc.com/RailRoad/DCC/PhL%20Industries%20Cab%20Index.html
+And for a very different take on what is possible by extending the design, have a look at: [https://1fatgmc.com/RailRoad/DCC/HandCab-Index.html](HandCab) and at: [https://1fatgmc.com/RailRoad/DCC/PhL%20Industries%20Cab%20Index.html](PhL Industries Cab)
 
 <br/>
 <hr style="border: none; height: 4px; background-color: #007bff; border-radius: 2px;">
@@ -333,7 +335,9 @@ The instructions below are for using the **Arduino IDE** and **GitHub Desktop**.
 
     1. Download and install the latest version of [Visual Studio Code from Microsoft](https://code.visualstudio.com/) on your PC
     2. Run VSCode and click on the 'extensions' icon on the left. Install "PlatformIO IDE for VSCode"  
-    ![PlatformIO](./images/vscode-pio.png)
+
+        <img src="images/vscode-pio.png" width="300" />
+
     3. Once installed, select `PlatformIO` in the left menu
     4. Select `Quick Access` -> `PIO Home` -> `Libraries` and install the libraries listed below for the Arduino IDE.
     5. You should not need to install any boards, but if you do select `Quick Access` -> `PIO Home` -> `Boards` and install the boards listed below for the Arduino IDE.
@@ -374,9 +378,12 @@ The instructions below are for using the **Arduino IDE** and **GitHub Desktop**.
     * *ESPmDNS.h* - [https://github.com/espressif/arduino-esp32/blob/master/libraries/ESPmDNS](https://github.com/espressif/arduino-esp32/blob/master/libraries/ESPmDNS)
     * *Preferences.h*  
       Notes:  
-      **DO NOT** download these libraries *directly*. Use the *Boards Manager*. <br/> **DO NOT** put them in the WiTcontroller folder. <br/> These libraries do not appear in your list of libraries, but will be available to use regardless. (The files are actually buried away in a subfolder of the ESP32 Boards library.)
+      **DO NOT** download these libraries *directly*. Use the *Boards Manager*.  
+      **DO NOT** put them in the WiTcontroller folder.  
+      These libraries do not appear in your list of libraries, but will be available to use regardless. (The files are actually buried away in a subfolder of the ESP32 Boards library.)
 
-5. Copy and rename the two example config files. <br/> You will need to use a *File Manger* type of app on the PC to do this.
+5. Copy and rename the two example config files.  
+You will need to use a *File Manger* type of app on the PC to do this.
     * Copy ``config_network_example.h`` to a new file ``config_network.h``
     * Copy ``config_buttons_example.h`` to a new file ``config_buttons.h``
 
@@ -583,7 +590,7 @@ Pressing the Encoder button while the ESP32 is in Deep Sleep will revive it.
 
 <br/>
 
-----
+<hr style="height: 1px;">
 
 ### Screens
 
@@ -656,7 +663,7 @@ mmmmmmmmm
 
 ![Direct Commands List](images/screenshots/direct_commands_list.jpg)
 
-----
+<hr style="height: 1px;">
 
 ### Default number key assignments (0-9)  (outside the menu)
 
@@ -783,7 +790,8 @@ If you wish to increase speed by rotating the encoder in the opposite direction 
 The way to add additional buttons changed in version 1.83.  The old way will continue to work but only the new way is described here.
 
 To use the new format:
-*  ``USE_NEW_ADDITIONAL_BUTTONS_FORMAT`` must be set to ``true``
+
+* ``USE_NEW_ADDITIONAL_BUTTONS_FORMAT`` must be set to ``true``
 * ``NEW_MAX_ADDITIONAL_BUTTONS`` must be set to the number of buttons you want to use.  This **must** be ``1`` or more. never 0.
 
 Then the following lists MUST have the same number of elements as NEW_MAX_ADDITIONAL_BUTTONS.
@@ -919,7 +927,7 @@ The default is ``false``.
 
 WitController will support any OLED display with a resolution of 128x64 that is supported by the U8g2 library.  This include displays up to 2.4 inch.
 
-The complete list is available here: https://github.com/olikraus/u8g2/wiki/u8g2setupcpp
+The complete list is available here: [https://github.com/olikraus/u8g2/wiki/u8g2setupcpp](https://github.com/olikraus/u8g2/wiki/u8g2setupcpp)
 
 The ``OLED_TYPE`` define will need to be updated to whatever display you have
 
@@ -948,12 +956,17 @@ Rotation Reference:
 
 ### Rotated Display
 
+<img src="images/combined-oled-and-encoder.png" width="150" style="float:right;" />
+
 Support for a 90 degree rotated 128x64 display is available (i.e. 64x128)
 To use it, select an appropriate rotated u8g2 display constructor above and add/uncomment the following line  
 ``#define SCREEN_SIZE SCREEN_64_128``
 
 This is useful for the boards that combine an oLED, Rotary Encoder and two buttons.
-![Rotated Display](./images/combined-oled-and-encoder.png)
+
+<br/>
+
+<br/>
 
 <hr style="height: 1px;">
 
@@ -975,15 +988,15 @@ The pot can be set to have 8 defined 'notches' (the default) or just a linear va
 
 If you want to have the 8 notches:
 
-a) You must define the values the pot will send at each of 8 points - ``THROTTLE_POT_NOTCH_VALUES``.  Note that you should avoid the value zero (0) for notch zero.  Use at least 1 instead.
+* You must define the values the pot will send at each of 8 points - ``THROTTLE_POT_NOTCH_VALUES``.  Note that you should avoid the value zero (0) for notch zero.  Use at least 1 instead.
 
   The example values above are useble for a 10k ohm pot but any value pot can be used. Just adjust the numbers.
 
-b) You must define what speed should be sent for each notch - ``THROTTLE_POT_NOTCH_SPEEDS``
+* You must define what speed should be sent for each notch - ``THROTTLE_POT_NOTCH_SPEEDS``
 
 If you want a linear speed instead of notches:
 
-a) You must define the values the pot will send at at zero throw and full throw in the first and last of the 8 values in ``THROTTLE_POT_NOTCH_VALUES``.  The other values will be ignored but you still need to include 8 values.  (They can be zero.)  Note that you should avoid the value zero (0) for notch zero.  Use at least 1 instead.
+* You must define the values the pot will send at at zero throw and full throw in the first and last of the 8 values in ``THROTTLE_POT_NOTCH_VALUES``.  The other values will be ignored but you still need to include 8 values.  (They can be zero.)  Note that you should avoid the value zero (0) for notch zero.  Use at least 1 instead.
 
 Sumner Patterson has developed an app to help find the appropriate pot values for the ``THROTTLE_POT_NOTCH_VALUES``.
 
@@ -991,7 +1004,7 @@ Sumner Patterson has developed an app to help find the appropriate pot values fo
 
 ### Optional use of a voltage divider to show the battery charge level
 
-See diagram above for how to wire in the volage divider.  47k resistors are used, but this can be varied as long as the output to the pin is limited to below 3.3v. See additional information related to the Pangodream Library that WiTcontroller uses here... https://www.pangodream.es/tag/18650-ion-li
+See diagram above for how to wire in the volage divider.  47k resistors are used, but this can be varied as long as the output to the pin is limited to below 3.3v. See additional information related to the Pangodream Library that WiTcontroller uses here... [https://www.pangodream.es/tag/18650-ion-li](https://www.pangodream.es/tag/18650-ion-li)
 
 The diagram has the voltage divider spliced into battery leads, but you can solder the positive in to the back of the battery connector (on the ESP32) if you prefer. The ground can be taken from any ground pin.
 
@@ -1013,10 +1026,10 @@ If the battery does not show 100% when plugged into the charger, you may need to
   
   ``#define WITCONTROLLER_DEBUG    0``
 
-  a) **Make sure your battery is fully charged** first! <br/>
-  b) Upload the code WiTcontroller code if you have not already done so.  <br/>
-  c) Open the serial monitor.  <br/>
-  d) Wait. (Don't connect to a WiThrottle server.) <br/>
+  a) **Make sure your battery is fully charged** first!  
+  b) Upload the code WiTcontroller code if you have not already done so.  
+  c) Open the serial monitor.  
+  d) Wait. (Don't connect to a WiThrottle server.)  
   You will see lines like...
 
   ```console
@@ -1025,11 +1038,11 @@ If the battery does not show 100% when plugged into the charger, you may need to
   BATTERY If Battery full, BATTERY_CONVERSION_FACTOR should be: 1.69 (10014)
   ```
 
-  Let it run for a while. <br/>
-  e) Note one of the recommended values (it will vary a bit) and enter it into the define in your ``config_buttons.h`` <br/>
-  f) Re-upload code and connect to a server <br/>
-  g) Confirm that the battery reads 100% (repeat if not) <br/>
-  h) Run the WiTcontroller on battery for few hours and confirm the battery level is droping at an expected rate.  <br/>
+  Let it run for a while.  
+  e) Note one of the recommended values (it will vary a bit) and enter it into the define in your ``config_buttons.h``  
+  f) Re-upload code and connect to a server  
+  g) Confirm that the battery reads 100% (repeat if not)  
+  h) Run the WiTcontroller on battery for few hours and confirm the battery level is droping at an expected rate.  
       (adjust the conversion factor if not.)
 
 *To show the calculated percentage*, set the following to ``true`` The default is ``false``.
@@ -1166,7 +1179,7 @@ By default only the first matching function will be activated. You can instead h
 
 Up to 11 custom Withrotle commands can be assigned to the additional buttons.
 
-These can be any legitimate WiThrottle protocol command enclosed in quotes or double quotes. refer to https://www.jmri.org/help/en/package/jmri/jmrit/withrottle/Protocol.shtml
+These can be any legitimate WiThrottle protocol command enclosed in quotes or double quotes. refer to [https://www.jmri.org/help/en/package/jmri/jmrit/withrottle/Protocol.shtml](https://www.jmri.org/help/en/package/jmri/jmrit/withrottle/Protocol.shtml)
 
 These are created by assing values to ``CUSTOM_COMMAND_1`` to ``CUSTOM_COMMAND_11``. e.g.
 
@@ -1321,6 +1334,8 @@ If you are interested, please contact me directly for instructions.
 If you plan to modify the code to make you own version, it is recommended that you create your own GitHub fork of my repository and post your mods there.
 
 [Instructions on how to do so are here](forking.md).
+
+The most recent versions of **WiTcontroller** have split out the code that actually writes to the screen. This is to 'hopefully' make it easier to add support for differnt types and sizes of screens.  The primary requirements are to set the defines `TARGET_UI` and `SCREEN_SIZE`. Then to create the appropriate `ui/ui...h` and `ui/ui...cpp` files to implement the `write..()` methods, and to create an approapriate screen definiton `.h` file (see the `screen-profiles` folder for examples.
 
 <hr style="border: none; height: 4px; background-color: #007bff; border-radius: 2px;">
 
