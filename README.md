@@ -25,7 +25,7 @@ A WiTcontroller is a simple DIY, handheld controller that talks to a WiThrottle 
 
 There are a number of excellent DIY DCC controllers available, but most require a lot of components and a lot of soldering.  I wanted to create the simplest possible controller so that it would be as easy (as possible) to make one.
 
-In its basic form, the WiTcontroller uses only four components plus a battery. (With the combined oLED and rotary encode boards you can reduce that to three components.) You can even put it together without soldering, though I don't recommend that for long term use.
+In its basic form, the WiTcontroller uses only four components plus a battery. (With the combined oLED and rotary encoder boards you can reduce that to three components.) You can even put it together without soldering, though I don't recommend that for long term use.
 
 While the basic form is simple, the design is flexible and you can add several additional components if you wish.
 
@@ -100,7 +100,7 @@ While the basic form is simple, the design is flexible and you can add several a
 
     Notes:
 
-    * Alternately a 4x4 keypad can also be used (see optional components below)
+    * Alternately a 4x4 keypad can also be used ([see optional components below](#optional-use-of-4x4-keypad))
     * Different keypad manufacturers may arrange the pins on the base of the keypad differently.*** See notes in the [Default Pins for the keypads](#default-pins-for-the-keypads) section below.
 
 3. **KY-040 Rotary Encoder Module** ([Example](https://www.aliexpress.com/item/1005003946689694.html?albagn=888888&&src=google&albch=search&acnt=479-062-3723&isdl=y&aff_short_key=UneMJZVf&albcp=21520181724&albag=168529973707&slnk=&trgt=dsa-1464330247393&plac=&crea=707854323770&netw=g&device=c&mtctp=&memo1=&albbt=Google_7_search&aff_platform=google&gad_source=1&gclid=Cj0KCQjwiOy1BhDCARIsADGvQnBPdlEVLYbYnLoOnN1p2bdjte0jYmInrgFD0WG16aF3GZtvrWTb6o0aAo8VEALw_wcB&gclsrc=aw.ds))
@@ -115,8 +115,8 @@ While the basic form is simple, the design is flexible and you can add several a
 
     Notes:
 
-    * *The code for the one of the common 1.3" displays is also included (see below).*
-    * *Some OLED displays up to 2.4 inch will also work (see below)*
+    * *The code for the one of the common 1.3" displays is also included ([see below](#optional-use-of-different-oled-displays)).*
+    * *Some OLED displays up to 2.4 inch will also work ([see below](#optional-use-of-different-oled-displays))*
 
     **Optional** The boards that combine an oLED with a rotary encoder can be used instead of the two individual components. ([Example](https://www.temu.com/au/0-96-1-3-inch-oled-display-driver-module--with-ec11-rotary--module-iic-interface-g-605791377543962.html?_oak_mp_inf=EJqm997s3okBGiA0MDQ2YmZmYzkxYWM0ZTA4OTBiZTk5ZmE1NWVlY2E3YSCJgM35mjQ%3D&top_gallery_url=https%3A%2F%2Fimg.kwcdn.com%2Fproduct%2Ffancy%2Ff06379d1-0b45-45a8-9264-10699608a2d5.jpg&spec_gallery_id=605791377543962&refer_page_sn=10009&freesia_scene=2&_oak_freesia_scene=2&_oak_rec_ext_1=NTYw&search_key=OLED%20Display%20Module%20With%20encoder&refer_page_el_sn=200049&ab_scene=1&refer_page_name=search_result&refer_page_id=10009_1793940410469_t5yf76ln96&_x_sessn_id=y3lai9j7l9))
 
@@ -127,7 +127,7 @@ While the basic form is simple, the design is flexible and you can add several a
     * Any capacity battery will work. A 400mAh will give about 6 hours of run time.*
 
 > [!CAUTION]
-> *I have found that some batteries come with the positive and negative leads the other way around to the terminals on the ESP32.* **Check they are correct before plugging it in!** <br/> <br/> The polarity of the battery is easy to swap, by getting a knife blade under the small tabs on the plastic connector and pulling each male socket out. Take extreme care. **DO NOT SHORT THE TERMINALS.**
+> *I have found that some batteries come with the positive and negative leads the other way around to the terminals on the ESP32.* **Check they are correct before plugging it in!** <br/> <br/> The polarity of the battery is easy to swap, by getting a knife blade under the small tabs on the plastic connector and pulling each female socket out. Take extreme care. **DO NOT SHORT THE TERMINALS.**
 
 6. **A Case to put it in**. [Links to a few different designs](#case-variationsoptions) are below, but any box will do. My case was 3d printed for me ([see below](#case)).
 
@@ -139,7 +139,7 @@ While the basic form is simple, the design is flexible and you can add several a
 
 9. *Optional:* **A power switch**. Push button or toggle. <br/> The battery in WiTcontroller will last a week or two in deep sleep, but you may wish to add a power switch on the positive feed of the battery if you expect to leave it unused for long periods.
 
-10. *Optional:* You can use a **4x4 keypad** instead of the 3x4 keypad. <br/> Note: You will need to make a small configuration change in ``config_buttons.h`` for this to work correctly.
+10. *Optional:* You can use a **4x4 keypad** instead of the 3x4 keypad. <br/> Note: You will need to make a [small configuration change](#optional-use-of-4x4-keypad) in ``config_buttons.h`` for this to work correctly.
 
 11. *Optional:* Up to eleven (11) additional **push buttons** can be added directly to the ESP32, each with their own independent commands. ([Example](https://www.jaycar.com.au/red-miniature-pushbutton-spst-momentary-action-125v-1a-rating/p/SP0710))
 
@@ -784,6 +784,7 @@ Note: you need to edit ``config_buttons.h`` to alter these assignments   (copy `
 * [Optional Extra Buttons](#optional-additional-buttons)
 * [oLED Display Options](#optional-use-of-different-oled-displays)
 * [Optional Potentiometer](#optional-use-of-a-potentiometer-pot-instead-of-the-encoder-for-the-throttle)
+* [Optional 4x4 keypad](#optional-use-of-4x4-keypad)
 * [Optional Battery Charge Level](#optional-use-of-a-voltage-divider-to-show-the-battery-charge-level)
 * [Optional Actions at Start Up](#optional-startup-commands)
 * [Optional Guest Mode](#optional-guest-mode)
@@ -976,11 +977,15 @@ Which is exactly the same as if each array was defined on a single line...
 
 WitController will support any OLED display with a resolution of 128x64 that is supported by the U8g2 library.  This include displays up to 2.4 inch.
 
-The complete list is available here: [https://github.com/olikraus/u8g2/wiki/u8g2setupcpp](https://github.com/olikraus/u8g2/wiki/u8g2setupcpp)
+The complete list of constructors is available here: [https://github.com/olikraus/u8g2/wiki/u8g2setupcpp](https://github.com/olikraus/u8g2/wiki/u8g2setupcpp)
 
-The ``OLED_TYPE`` define will need to be updated to whatever display you have
+The ``OLED_TYPE`` define will need to be updated to the correct constructor for whatever display you have.
 
- This is one of the common .9 inch OLED displays (and also for a common 2.4 inch) and is included by default
+> [!IMPORTANT]
+> The constructor needed depends on the hardware that the manufacturer used in the oLED, not the size of the oLED. As a result it can sometimes be a bit of guess work as to which constructor you should use.  
+Try one, and if you see any graphical glitches, try a different one.
+
+This is one of the common .9 inch OLED displays (and also for a common 2.4 inch) and is included by default
 
 ``#define OLED_TYPE U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE, /* clock=*/ 22, /* data=*/ 23);``
 
@@ -988,9 +993,11 @@ This is one of the common 1.3 inch OLED displays
 
 ``#define OLED_TYPE U8G2_SH1106_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE, /* clock=*/ 22, /* data=*/ 23);``
 
-This one works with a 2.42 inch SSD1309 based oLED
+This one works with some 2.42 inch SSD1309 based oLED.
 
 ``#define OLED_TYPE U8G2_SSD1309_128X64_NONAME2_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE, /* clock=*/ 22, /* data=*/ 23);``
+
+(Note that some 2.42 inch oLEDs seem to work better with the default .9 inch constructor.)
 
 See [config_buttons_example.h](config_buttons_example.h) for more information.
 
@@ -1011,7 +1018,7 @@ Support for a 90 degree rotated 128x64 display is available (i.e. 64x128)
 To use it, select an appropriate rotated u8g2 display constructor above and add/uncomment the following line  
 ``#define SCREEN_SIZE SCREEN_64_128``
 
-This is useful for the boards that combine an oLED, Rotary Encoder and two buttons.
+This can be useful for the boards that combine an oLED, Rotary Encoder and two buttons, so that the encoder is in the middle of the physical enclosure/case.
 
 <br/>
 
@@ -1047,7 +1054,23 @@ If you want a linear speed instead of notches:
 
 * You must define the values the pot will send at at zero throw and full throw in the first and last of the 8 values in ``THROTTLE_POT_NOTCH_VALUES``.  The other values will be ignored but you still need to include 8 values.  (They can be zero.)  Note that you should avoid the value zero (0) for notch zero.  Use at least 1 instead.
 
-Sumner Patterson has developed an app to help find the appropriate pot values for the ``THROTTLE_POT_NOTCH_VALUES``.
+Sumner Patterson has developed an app to help find the appropriate pot values for the ``THROTTLE_POT_NOTCH_VALUES``.  Contact me for me details.
+
+<hr style="height: 1px;">
+
+### Optional use of 4x4 keypad
+
+By default the code assumes you have a 3x4 keypad. You can use a 4x4 keypad by uncommenting the following defines in `config_buttons.h` and, if needed, altering the pins used.
+
+```cpp
+#define ROW_NUM     4
+#define COLUMN_NUM  4
+#define KEYPAD_KEYS {'1', '2', '3', 'A'},  {'4', '5', '6', 'B'},  {'7', '8', '9', 'C'},  {'*', '0', '#', 'D'}
+#define KEYPAD_ROW_PINS    {19, 18, 17, 16}
+#define KEYPAD_COLUMN_PINS {4, 0, 2, 33}
+```
+
+As the 4x4 keypad uses two additional pins, you lose the optional use of two of the additional (optional) buttons, however you gain 4 keys that you can assign commands to.
 
 <hr style="height: 1px;">
 
@@ -1384,7 +1407,9 @@ If you plan to modify the code to make you own version, it is recommended that y
 
 [Instructions on how to do so are here](forking.md).
 
-The most recent versions of **WiTcontroller** have split out the code that actually writes to the screen. This is to 'hopefully' make it easier to add support for differnt types and sizes of screens.  The primary requirements are to set the defines `TARGET_UI` and `SCREEN_SIZE`. Then to create the appropriate `ui/ui...h` and `ui/ui...cpp` files to implement the `write..()` methods, and to create an approapriate screen definiton `.h` file (see the `screen-profiles` folder for examples.
+The most recent versions of **WiTcontroller** (v1.125+) have split out the code that actually writes to the screen. This is to 'hopefully' make it easier to add support for different types and sizes of screens.  The primary requirements are to set the defines `TARGET_UI` and `SCREEN_SIZE`. Then to create the appropriate `src/ui/ui...h` and `src/ui/ui...cpp` files to implement the `write..()` methods, and to create an appropriate screen definiton `.h` file (see the `screen-profiles` folder for examples).
+
+Note: This is currently still a work in progress.
 
 <hr style="border: none; height: 4px; background-color: #007bff; border-radius: 2px;">
 
